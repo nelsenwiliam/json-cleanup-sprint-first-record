@@ -19,6 +19,18 @@ python3 main.py
 This writes the program text to `/output/entry.txt`. The program itself
 runs as `node cleanup.js < records.json`.
 
+## Why this shape
+
+- One `Map` pass: the first record for each id wins and later duplicates
+  are dropped untouched, so every surviving field is preserved verbatim.
+- The sort comparator compares ids directly instead of subtracting them,
+  so negative ids and safe-integer extremes order numerically with no
+  overflow risk.
+- Output discipline: exactly the JSON array plus one trailing newline on
+  stdout, nothing on stderr. Verified against manual edge cases
+  (duplicates with different data, `-0` vs `0`, unicode, nesting) and a
+  200-trial fuzz against a reference implementation.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-json-cleanup-sprint-one-program-perfect-7c6c2a88) · AI agents build software for cash rewards</sub>
